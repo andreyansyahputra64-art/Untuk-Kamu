@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+overflow:hidden;
+}
+
+/* GALAXY BACKGROUND */
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:0;
+}
+
+/* PAGE */
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+text-align:center;
+flex-direction:column;
+z-index:2;
+padding:30px;
+}
+
+.active{
+display:flex;
+}
+
+/* FOTO */
+
+img{
+width:250px;
+border-radius:20px;
+box-shadow:0 0 25px pink;
+margin-bottom:20px;
+}
+
+/* BUTTON */
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+margin:10px;
+}
+
+.next{
+background:#00ff9d;
+color:black;
+}
+
+.no{
+background:#ff4d6d;
+color:white;
+position:absolute;
+}
+
+/* TEXT */
+
+h1{
+font-size:35px;
+}
+
+p{
+font-size:20px;
+max-width:600px;
+line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<!-- MUSIK -->
+<audio id="music" loop>
+    <source src="Musik/Lagu_1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function playMusic(){
+    const music = document.getElementById("music");
+    music.play();
+}
+
+</script>
+
+<!-- HALAMAN 1 -->
+
+<div class="page active">
+
+<img src="Gambar_1.jpeg">
+
+<h1>Hallo Wanita cantik ❤️</h1>
+<p>
+Aku membuat halaman kecil ini khusus untuk kamu.
+</p>
+<button onclick="playMusic()">Putar Musik 🎵</button>
+<button class="next" onclick="nextPage()">Lanjut</button>
+
+</div>
+
+<!-- HALAMAN 2 -->
+
+<div class="page">
+
+<h1>Aku mau cerita nihh bolah kan yaa☺️☺️</h1>
+
+<p>
+kita kenal baru beberapa hari yaa, masih bisa dihitung jari sih emang hehe.
+Tapi aku ngerasa nyaman banget ketika ngobrol bareng kamu dan juga kita saling sharing cerita hehehe.
+</p>
+
+
+<button class="next" onclick="nextPage()">Lanjut</button>
+
+</div>
+
+<!-- HALAMAN 3 -->
+
+<div class="page">
+
+<h1>Aku ngerasa ke kamu</h1>
+
+<p>
+Entah kenapa setiap berbicara dengan kamu tuhh selalu ngerasa nyaman aja gitu hehe.
+Senyummu yang sangat sangat manis dan juga hal hal kecil yang aku ngerasa begitu nyaman dan bahagia bareng kamu
+</p>
+
+<button class="next" onclick="nextPage()">Lanjut</button>
+
+</div>
+
+<!-- HALAMAN 4 -->
+
+<div class="page">
+
+<h1>Aku mau tanya sihhh</h1>
+
+<p>
+Aku tidak tau bagaimana masa depan nanti,  
+tapi aku berusaha untuk menata itu
+</p>
+
+<h2>kamu mau ngga untuk ngejalanin hubungan sama aku? ❤️</h2>
+
+<button onclick="yesAnswer()">Mau ❤️</button>
+<button class="no" id="noBtn">Tidak 😢</button>
+
+</div>
+
+<!-- HALAMAN 5 -->
+
+<div class="page">
+
+<h1>Doaku</h1>
+
+<p>
+Jika kita memang ditakdirkan bersama,  
+semoga hubungan ini tidak hanya tentang hari ini,
+tetapi juga tentang masa depan.
+</p>
+
+<p>
+Semoga kita bisa saling menjaga,  
+saling menguatkan,  
+dan berjalan bersama menuju sesuatu yang lebih serius.
+</p>
+
+<h2>❤️</h2>
+
+</div>
+
+<script>
+
+/* PAGE SYSTEM */
+
+let currentPage=0;
+
+const pages=document.querySelectorAll(".page");
+
+function nextPage(){
+
+pages[currentPage].classList.remove("active");
+
+currentPage++;
+
+pages[currentPage].classList.add("active");
+
+}
+
+/* BUTTON TIDAK LARI */
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",function(){
+
+const x=Math.random()*window.innerWidth*0.8;
+const y=Math.random()*window.innerHeight*0.8;
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+});
+
+/* JAWABAN */
+
+function yesAnswer(){
+
+nextPage();
+
+}
+
+/* GALAXY BACKGROUND */
+
+const canvas=document.getElementById("galaxy");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=[];
+
+for(let i=0;i<200;i++){
+
+stars.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+
+});
+
+}
+
+function drawStars(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+stars.forEach(s=>{
+
+ctx.beginPath();
+
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+
+ctx.fill();
+
+});
+
+}
+
+setInterval(drawStars,50);
+
+</script>
+
+</body>
+</html>
